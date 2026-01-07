@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Details</title>
+    <link rel="stylesheet" href="payment.css">
+</head>
+<body>
+    <div class="container">
+        <h2>Payment Details</h2>
+
+        <!-- Ticket Selection -->
+        <label for="ticketType">Choose Ticket Type:</label>
+        <select id="ticketType" required>
+            <option value="" disabled selected>Select Ticket Type</option>
+            <option value="general">🎫 General Admission – ₹500</option>
+            <option value="vip">🌟 VIP Access – ₹1200</option>
+        </select><br>
+
+        <div id="ticketInfo" class="ticket-box" style="display: none;">
+            <p id="ticketDescription"></p>
+            <p><strong>Total: ₹<span id="totalAmount">0</span></strong></p>
+        </div><br><br>
+
+        <!-- Payment Method -->
+        <form id="paymentForm">
+            <label for="paymentMethod">Payment Method:</label>
+            <select id="paymentMethod" required>
+                <option value="" disabled selected>Select Payment Method</option>
+                <option value="upi">UPI</option>
+                <option value="debit_card">Debit Card</option>
+                <option value="credit_card">Credit Card</option>
+                <option value="net_banking">Net Banking</option>
+            </select><br><br>
+
+            <!-- UPI -->
+            <div id="upiDetails" style="display: none;">
+                <label for="upiId">UPI ID:</label>
+                <input type="text" id="upiId"><br><br>
+            </div>
+
+            <!-- Card -->
+            <div id="cardDetails" style="display: none;">
+                <label for="cardNumber">Card Number:</label>
+                <input type="text" id="cardNumber"><br><br>
+                <label for="expiryDate">Expiry Date:</label>
+                <input type="text" id="expiryDate" placeholder="MM/YY"><br><br>
+                <label for="cvv">CVV:</label>
+                <input type="text" id="cvv"><br><br>
+                <label for="nameOnCard">Name on Card:</label>
+                <input type="text" id="nameOnCard"><br><br>
+            </div>
+
+            <!-- Net Banking -->
+            <div id="netBankingDetails" style="display: none;">
+                <label for="bank">Select Bank:</label>
+                <select id="bank">
+                    <option value="" disabled selected>Select Bank</option>
+                    <option value="HDFC">HDFC</option>
+                    <option value="SBI">SBI</option>
+                </select><br><br>
+            </div>
+
+            <!-- Final Button -->
+            <button type="button" onclick="makePayment()">Pay ₹<span id="payNowAmount">0</span></button>
+        </form>
+    </div>
+
+    <script>
+        const ticketType = document.getElementById('ticketType');
+        const ticketInfo = document.getElementById('ticketInfo');
+        const ticketDescription = document.getElementById('ticketDescription');
+        const totalAmount = document.getElementById('totalAmount');
+        const payNowAmount = document.getElementById('payNowAmount');
+
+        ticketType.addEventListener('change', function () {
+            ticketInfo.style.display = 'block';
+
+            if (this.value === 'general') {
+                ticketDescription.innerHTML = "<strong>🎫 General Admission:</strong> ₹500";
+                totalAmount.textContent = "500";
+                payNowAmount.textContent = "500";
+            } else if (this.value === 'vip') {
+                ticketDescription.innerHTML = "<strong>🌟 VIP Access:</strong> ₹1200<br><small>(includes meet & greet + goodie bag)</small>";
+                totalAmount.textContent = "1200";
+                payNowAmount.textContent = "1200";
+            }
+        });
+
+        document.getElementById('paymentMethod').addEventListener('change', function() {
+            var method = this.value;
+            document.getElementById('upiDetails').style.display = (method === 'upi') ? 'block' : 'none';
+            document.getElementById('cardDetails').style.display = (method === 'debit_card' || method === 'credit_card') ? 'block' : 'none';
+            document.getElementById('netBankingDetails').style.display = (method === 'net_banking') ? 'block' : 'none';
+        });
+
+        function makePayment() {
+            const ticket = ticketType.value;
+            if (!ticket) {
+                alert("Please select a ticket type.");
+                return;
+            }
+            const amount = ticket === "general" ? 500 : 1200;
+            alert("Payment of ₹" + amount + " successful! Redirecting...");
+            window.location.href = 'payment1.html';
+        }
+    </script>
+</body>
+</html>
